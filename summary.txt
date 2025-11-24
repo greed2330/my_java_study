@@ -1,0 +1,72 @@
+//프로젝트 가이드
+
+DTO(데이터 전송 객체 : Data Transfer Object)
+	입력(Insert), 수정(Update) : 화면(setter) -> 멤버변수 -> getter(DB)
+	조회(SELECT) :  setter(DB) -> 멤버변수 -> 화면(getter)
+	
+	DAO(데이터 접근 객체 : Data Access Object)) => CRUD(입력, 수정, 삭제, 조회)
+	
+화면단(V ,View) : BookMain -> Menu -> 메뉴선택
+백앤드단(비즈니스 로직 구현) : 
+		-> BookController (C, 컨트롤러) 
+		-> Model(M, 모델) = 서비스 + DAO + DTO
+			=> BookServiceImpl(BookService) -> BookDAOImpl(BookDAO)		<- java
+ 				(서비스 : DAO 호출, 결과 리턴)	   (DAO : 데이터 입력,수정,삭제,조회)
+
+--------------------------------------------------------------
+
+--[jdbc 테이블 생성]
+-- 1) 도서정보 테이블(scott_05 계정에서 생성)
+DROP TABLE mvc_book_tbl CASCADE CONSTRAINTS;
+
+CREATE TABLE mvc_book_tbl (
+	bookid	NUMBER(4) PRIMARY KEY, --도서번호
+	title	VARCHAR2(50) NOT NULL, --도서명
+	author	VARCHAR2(50) NOT NULL, --저자
+	publisher	VARCHAR2(50) NOT NULL, --출판사
+	price	NUMBER(7) NOT NULL,		-- 가격
+	pubdate DATE DEFAULT sysdate	--출판일
+);
+
+SELECT * FROM mvc_book_tbl;
+-----------------------------게시판---------------------------------
+--2) 게시판 테이블(scott_05 계정에서 생성)
+DROP TABLE mvc_board_tbl CASCADE CONSTRAINTS;
+
+CREATE TABLE mvc_board_tbl (
+	boardNo	NUMBER(7) PRIMARY KEY,		--글번호
+	boardTitle VARCHAR2(50) NOT NULL,	--글제목
+	boardContent CLOB NOT NULL,			--글내용
+	boardId	VARCHAR2(50) NOT NULL,		--작성자
+	boardRegDate	DATE DEFAULT SYSDATE	--작성일
+);
+
+SELECT * FROM MVC_BOARD_TBL;
+
+--------------------------------------------------------------------
+
+1. 플젝생성
+2. 패키지 및 파일생성
+3. 테이블 생성
+4. DTO 구현
+5. 전체 구현
+Main -> Menu -> View <-> Controller <-> Service <-> DTO + DAO
+
+
+Model : 모델 => 고객의 요청 처리 => DB 처리(입력, 수정, 삭제, 조회)
+View : 뷰 => 결과 화면
+Controller : 컨트롤러 => 고객의 요청 및 흐름제어 담당
+
+6. DAOImple에 싱글톤 구현
+
+pstmt.executeUpdate();	// I, U, D에 사용된다.	리턴타입은 int =>  성공은 1, 실패는 0
+pstmt.executeQuery();	// Select에 사용. 리턴타입 ResultSet
+
+특수문자 단축키 : 한글모드 ㅁ+한자키 
+
+//에러정리
+java.sql.SQLException : 인덱스에서 누락된 IN 또는 OUT 매개변수 : 4
+=> ?와 pstmt 설정 갯수가 맞지 않을 때
+
+//추가 성공여부 =>
+sql developer에서 select 성공
